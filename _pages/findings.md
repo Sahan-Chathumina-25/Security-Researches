@@ -1,5 +1,5 @@
 ---
-description: "All security-relevant results categorized by verification status: 9 confirmed, 5 potential, and 3 informational observations."
+description: "All security-relevant results categorized by verification status: 10 confirmed, 5 potential, and 3 informational observations."
 layout: default
 permalink: /findings/
 title: Findings
@@ -18,7 +18,7 @@ See the
 [disclosure status](https://github.com/{{ site.github_username }}/Security-Researches/blob/main/findings/DISCLOSURE-STATUS.md)
 in the repository.
 
-## Confirmed findings (9)
+## Confirmed findings (10)
 
 | ID | Project | Finding | Class | Proposed severity |
 | --- | --- | --- | --- | --- |
@@ -30,13 +30,15 @@ in the repository.
 | XRDP-001 | xrdp | rdpsnd_rec unbounded capture-formats parse | OOB read | Low — **fixed upstream** |
 | XRDP-002 | xrdp | rdpsnd_rec unchecked memcpy + unbounded FIFO | OOB read + resource | Low — **fixed upstream** |
 | XRDP-007 | xrdp | cliprdr file-contents size drives alloc | Unbounded resource | Medium |
+| GHSA-jvvw-v2q8-8x72 | xrdp | Out-of-Bounds Read in xrdp-chansrv Clipboard Format List and Capabilities Processing | OOB read | Moderate (5.4) — **CVE-2026-69170** (fixed in 0.10.7) |
 | NODE-FIND-001 | Node.js | Agent drops per-request `checkServerIdentity` on session reuse | TLS policy isolation bypass | High (8.1) |
 
-With XRDP-001/002/007 the xrdp total is three confirmed. Severity values
+With XRDP-001/002/007 and the CLIPRDR format-list/capabilities OOB read
+(**CVE-2026-69170**) the xrdp total is four confirmed. Severity values
 are researcher proposals subject to vendor
 triage; no CVSS score here is authoritative. One CVE has been assigned so
-far: CVE-2026-129438 for PHP-V2 (Moderate, CVSS 6.3, fixed in PHP 8.5.13);
-the advisory filed for PHP-V1,
+far for PHP: CVE-2026-129438 for PHP-V2 (Moderate, CVSS 6.3, fixed in
+PHP 8.5.13); the advisory filed for PHP-V1,
 [GHSA-hg3p-r5r9-76r6](https://github.com/php/php-src/security/advisories/GHSA-hg3p-r5r9-76r6),
 was marked duplicate.
 

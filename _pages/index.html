@@ -24,7 +24,7 @@ title: Security Research — Independent Security Research & Open-Source Softwar
       </div>
       <div class="stat-card reveal" style="--reveal-order: 1">
         {% include icon.html name="shield-check" size="22" %}
-        <span class="stat-value" data-count-to="9">9</span>
+        <span class="stat-value" data-count-to="10">10</span>
         <span class="stat-label">Confirmed Findings</span>
       </div>
       <div class="stat-card reveal" style="--reveal-order: 2">
@@ -39,9 +39,11 @@ title: Security Research — Independent Security Research & Open-Source Softwar
       </div>
     </div>
     <p class="stat-note reveal">
-      CVE identifiers: 1 assigned —
+      CVE identifiers: 2 assigned —
       <a href="https://github.com/php/php-src/security/advisories/GHSA-mg3p-mxj9-g2mm#event-1404536" rel="noopener noreferrer" target="_blank">CVE-2026-129438</a>
-      (PHP, Moderate 6.3). Severities of remaining findings are researcher
+      (PHP, Moderate 6.3) and
+      <a href="https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-jvvw-v2q8-8x72" rel="noopener noreferrer" target="_blank">CVE-2026-69170</a>
+      (xrdp, Moderate 5.4). Severities of remaining findings are researcher
       proposals, left for vendor triage to finalize.
     </p>
   </div>
@@ -162,7 +164,7 @@ title: Security Research — Independent Security Research & Open-Source Softwar
           <p class="card-desc">
             Full 12-phase defensive source audit of the xrdp RDP server's
             complete network data path — transport, channel protocol, and
-            chansrv modules — with three validation-backed findings and
+            chansrv modules — with four validation-backed findings and
             validated fixes.
           </p>
           <ul class="tag-list" aria-label="Research areas">
@@ -172,7 +174,7 @@ title: Security Research — Independent Security Research & Open-Source Softwar
           </ul>
           <ul class="project-facts">
             <li><span class="fact-label">Version</span> v0.10.6.1</li>
-            <li><span class="fact-label">Findings</span> 3 confirmed (2 fixed upstream)</li>
+            <li><span class="fact-label">Findings</span> 4 confirmed (3 fixed upstream) — incl. <a href="https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-jvvw-v2q8-8x72" rel="noopener noreferrer" target="_blank">CVE-2026-69170</a></li>
           </ul>
           <div class="card-foot">
             <a class="card-link" href="{{ '/projects/xrdp/' | relative_url }}">View project {% include icon.html name="arrow-up-right" size="14" %}</a>

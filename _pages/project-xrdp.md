@@ -1,22 +1,22 @@
 ---
-description: "xrdp v0.10.6.1 full 12-phase audit: 3 confirmed findings (2 corresponding to already-fixed upstream CVEs) with validated fixes."
+description: "xrdp v0.10.6.1 full 12-phase audit: 4 confirmed findings (2 corresponding to already-fixed upstream CVEs, 1 as CVE-2026-69170) with validated fixes."
 layout: project
 permalink: /projects/xrdp/
 title: xrdp v0.10.6.1
 eyebrow: Project 04
 short_name: xrdp
-lede: Full 12-phase defensive source audit of the xrdp RDP server, producing three validation-backed findings.
+lede: Full 12-phase defensive source audit of the xrdp RDP server, producing four validation-backed findings.
 ---
 
 **Full 12-phase defensive source audit of the xrdp RDP server, producing
-three confirmed, validation-backed findings and validated fixes.**
+four confirmed, validation-backed findings and validated fixes.**
 
 | Field | Value |
 | --- | --- |
 | Version audited | v0.10.6.1 @ `80c52879fead585d6347df5b3c587718adf8f5a5` |
-| Status | Full 12-phase audit complete; disclosure draft prepared |
-| Confirmed findings | 3 (2 already fixed upstream, 1 new) |
-| Vendor report | Prepared, not yet submitted |
+| Status | Full 12-phase audit complete; CLIPRDR advisory drafted (**CVE-2026-69170**) |
+| Confirmed findings | 4 (2 already fixed upstream, 1 as CVE-2026-69170, 1 new) |
+| Vendor report | [GHSA-jvvw-v2q8-8x72](https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-jvvw-v2q8-8x72) drafted (CVE assigned); remaining reports prepared |
 
 ## Scope
 
@@ -32,10 +32,11 @@ helper.
 | XRDP-001 | chansrv/rdpsnd_rec | Unbounded capture-formats parse (OOB read) | session-user | **Fixed** (`de20a7e4`; CVE-2026-79928 family) |
 | XRDP-002 | chansrv/rdpsnd_rec | Unchecked memcpy from client packet + unbounded FIFO | session-user | **Fixed** (CVE-2026-79936/-81169 family) |
 | XRDP-007 | chansrv/cliprdr | File-contents request size drives direct allocation | session-user | Not fixed |
+| GHSA-jvvw-v2q8-8x72 | chansrv/cliprdr | Out-of-Bounds Read in xrdp-chansrv Clipboard Format List and Capabilities Processing — client-supplied length fields trusted instead of received data | session-user | **Fixed** (0.10.7; **CVE-2026-69170**, Moderate 5.4) |
 
 ## Verification highlights
 
-- All three confirmed with mechanical reproducers (ASan primary).
+- Confirmed findings are backed by mechanical reproducers (ASan primary).
 - Baseline unit suite green (213/213) before any audit work and after every
   patch; 0 compiler warnings.
 - Research hardening patch (4 files) validated with functional sanity
