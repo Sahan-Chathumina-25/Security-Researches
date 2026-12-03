@@ -1,21 +1,21 @@
 ---
-description: "xrdp v0.10.6.1 full 12-phase audit: 7 confirmed findings (2 corresponding to already-fixed upstream CVEs) with validated fixes."
+description: "xrdp v0.10.6.1 full 12-phase audit: 3 confirmed findings (2 corresponding to already-fixed upstream CVEs) with validated fixes."
 layout: project
 permalink: /projects/xrdp/
 title: xrdp v0.10.6.1
 eyebrow: Project 04
 short_name: xrdp
-lede: Full 12-phase defensive source audit of the xrdp RDP server, producing seven validation-backed findings.
+lede: Full 12-phase defensive source audit of the xrdp RDP server, producing three validation-backed findings.
 ---
 
 **Full 12-phase defensive source audit of the xrdp RDP server, producing
-seven confirmed, validation-backed findings and validated fixes.**
+three confirmed, validation-backed findings and validated fixes.**
 
 | Field | Value |
 | --- | --- |
 | Version audited | v0.10.6.1 @ `80c52879fead585d6347df5b3c587718adf8f5a5` |
 | Status | Full 12-phase audit complete; disclosure draft prepared |
-| Confirmed findings | 7 (2 already fixed upstream, 5 new) |
+| Confirmed findings | 3 (2 already fixed upstream, 1 new) |
 | Vendor report | Prepared, not yet submitted |
 
 ## Scope
@@ -31,16 +31,11 @@ helper.
 | --- | --- | --- | --- | --- |
 | XRDP-001 | chansrv/rdpsnd_rec | Unbounded capture-formats parse (OOB read) | session-user | **Fixed** (`de20a7e4`; CVE-2026-79928 family) |
 | XRDP-002 | chansrv/rdpsnd_rec | Unchecked memcpy from client packet + unbounded FIFO | session-user | **Fixed** (CVE-2026-79936/-81169 family) |
-| XRDP-003 | chansrv/cliprdr | Capability-set length used for unchecked stream skip | session-user | Not fixed |
-| XRDP-004 | libxrdp/channel | Static-channel 8-byte header read without bounds check | pre-auth (connection child) | Not fixed |
-| XRDP-005 | libxrdp/channel | drdynvc reassembly buffer from unbounded client length | pre-auth (connection child) | Not fixed |
-| XRDP-006 | chansrv/audin | Formatchange client index unchecked as array index | session-user | Not fixed |
 | XRDP-007 | chansrv/cliprdr | File-contents request size drives direct allocation | session-user | Not fixed |
 
 ## Verification highlights
 
-- All seven confirmed with mechanical reproducers (ASan primary; Valgrind
-  cross-check for three).
+- All three confirmed with mechanical reproducers (ASan primary).
 - Baseline unit suite green (213/213) before any audit work and after every
   patch; 0 compiler warnings.
 - Research hardening patch (4 files) validated with functional sanity
